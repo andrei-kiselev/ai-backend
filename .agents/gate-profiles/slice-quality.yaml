@@ -1,0 +1,14 @@
+gate_profile: slice-quality
+stage: plan-implementation-slices
+acceptance_criteria:
+  - Every slice is independently reviewable.
+  - Slices reference use cases, contracts, and invariants.
+  - Validation scope and done criteria are explicit.
+blocking_rules:
+  - A slice that bundles multiple unrelated outcomes is blocking.
+  - Missing validation scope or done criteria is blocking.
+required_invariants:
+  - Each slice must preserve the invariants of the use cases it touches.
+stage_policy:
+  warn_allows_next_step: false
+  blocked_allows_next_step: false

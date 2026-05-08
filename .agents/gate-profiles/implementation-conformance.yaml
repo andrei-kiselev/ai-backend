@@ -1,0 +1,24 @@
+gate_profile: implementation-conformance
+stage: implement-slice-from-contract
+acceptance_criteria:
+  - The diff stays within one approved slice.
+  - The slice work is performed on a dedicated slice branch and merge evidence into the configured integration branch is recorded.
+  - Focused validation relevant to the implemented slice is executed, and the final validation run passes unless an external blocker is recorded explicitly.
+  - Resolved stack context is identified and, when available, tied to a repo-backed stack profile.
+  - Implementation choices follow established repository conventions or an applicable repo-backed stack profile, and any fallback is explicitly justified in the implementation report.
+  - Runtime configuration and secrets are externalized through the stack's standard mechanism and documented in the implementation report.
+  - Tests or explicit reasons for missing tests are recorded.
+  - Contracts and invariants touched by the slice are reflected in the implementation report.
+blocking_rules:
+  - Scope drift into another slice is blocking.
+  - Missing evidence that the slice branch was merged into the configured integration branch is blocking.
+  - A slice with failing focused validation or without a final passing validation rerun is blocking unless the report marks an external blocker.
+  - Broken architecture boundary rules are blocking.
+  - New secrets or deployment-specific configuration hard-coded in source are blocking.
+  - Claiming stack-conformant implementation without convention references or fallback justification is blocking.
+  - Ignoring a clear repository convention or repo-backed stack profile without explicit deviation justification is blocking.
+required_invariants:
+  - All invariants validated by the slice remain preserved.
+stage_policy:
+  warn_allows_next_step: true
+  blocked_allows_next_step: false

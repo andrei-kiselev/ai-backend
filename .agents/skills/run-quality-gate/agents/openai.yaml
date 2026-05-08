@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Quality Gate"
+  short_description: "Gate a stage artifact with explicit rules and approval updates"
+  default_prompt: "Use $run-quality-gate to evaluate this stage artifact against explicit acceptance criteria, blocking rules, and invariants, then return a gate decision and artifact approval updates."

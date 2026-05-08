@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Domain Model"
+  short_description: "Stable domain artifact with actors, constraints, and invariants"
+  default_prompt: "Use $extract-domain-model to turn the approved brief or framing artifact into a stable domain model with actors, use cases, constraints, canonical terms, and invariants, not APIs or architecture."

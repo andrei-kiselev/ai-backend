@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Cross-Artifact Consistency"
+  short_description: "Review whether existing artifacts stay aligned end to end"
+  default_prompt: "Use $review-cross-artifact-consistency to review existing domain, architecture, contracts, and plans for contradictions or traceability gaps, not to create missing artifacts from scratch."

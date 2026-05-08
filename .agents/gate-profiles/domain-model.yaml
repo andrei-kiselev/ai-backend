@@ -1,0 +1,14 @@
+gate_profile: domain-model
+stage: extract-domain-model
+acceptance_criteria:
+  - Actors, use cases, constraints, and invariants are explicit.
+  - Canonical terms are normalized and reusable downstream.
+  - The artifact stays free of transport or framework design.
+blocking_rules:
+  - Missing core use cases or invariants is blocking.
+  - Contradictory terminology that breaks downstream traceability is blocking.
+required_invariants:
+  - Every critical use case maps to at least one invariant or business rule.
+stage_policy:
+  warn_allows_next_step: false
+  blocked_allows_next_step: false

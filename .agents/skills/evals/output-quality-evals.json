@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "skill": "critique-problem-framing",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "Review Outcome rather than PASS/WARN/FAIL",
+        "ISSUE-* identifiers on structured findings",
+        "evidence_source and evidence_excerpt_or_reference"
+      ]
+    },
+    {
+      "skill": "extract-domain-model",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "ACTOR-*, UC-*, TERM-*, BR-*, INV-*, and TRANS-* namespaces used correctly",
+        "Constraints section present",
+        "Use cases reference invariant IDs"
+      ]
+    },
+    {
+      "skill": "design-clean-architecture",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "MODULE-* and PORT-* identifiers present",
+        "Modules map to UC-* and INV-*",
+        "Boundary Translation Points and Enforcement Hints present"
+      ]
+    },
+    {
+      "skill": "derive-interface-contracts",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "CONTRACT-* identifiers present",
+        "Contracts reference UC-*, PORT-*, and INV-*",
+        "Machine-Readable Spec Sync Rules present"
+      ]
+    },
+    {
+      "skill": "plan-implementation-slices",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "SLICE-* identifiers present",
+        "Slices reference target use cases, contracts, and invariants",
+        "Approval checklist and validation scope present"
+      ]
+    },
+    {
+      "skill": "implement-slice-from-contract",
+      "required_output_signals": [
+        "Artifact Metadata section with approval fields",
+        "Implemented slice ID recorded",
+        "Contracts touched and invariants validated recorded",
+        "Tests not run with reason and deviations from slice plan recorded",
+        "Stack context records stack_profile_ref or concrete context sources",
+        "Stack conventions include convention_reference and fallback or deviation justification when needed",
+        "Configuration and env changes record externalization mechanism, runtime injection point, and checked-in template or docs"
+      ]
+    },
+    {
+      "skill": "review-cross-artifact-consistency",
+      "required_output_signals": [
+        "Review mode and gate mode remain distinct",
+        "ISSUE-* identifiers and evidence fields present",
+        "Traceability gaps are structured",
+        "Gate mode emits artifact_metadata_updates"
+      ]
+    },
+    {
+      "skill": "review-architecture-boundaries",
+      "required_output_signals": [
+        "Review mode and gate mode remain distinct",
+        "RULE-* and ISSUE-* identifiers present",
+        "Violation category is explicit",
+        "Gate mode emits artifact_metadata_updates"
+      ]
+    },
+    {
+      "skill": "run-quality-gate",
+      "required_output_signals": [
+        "All gate inputs are required",
+        "PASS/WARN/FAIL/BLOCKED follow shared semantics",
+        "Required fixes are concrete",
+        "artifact_metadata_updates cover every reviewed artifact"
+      ]
+    },
+    {
+      "skill": "orchestrate-workflow-from-brief",
+      "required_output_signals": [
+        "Workflow state is resumable",
+        "Missing inputs and questions_to_user are explicit",
+        "Producer, gate, and rework next actions are explicit",
+        "No stage advances without approval"
+      ]
+    }
+  ]
+}

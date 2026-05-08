@@ -1,0 +1,9 @@
+.git
+.idea
+.agents
+tmp
+workflow
+workflow-state.yaml
+*.md
+*.pdf
+.DS_Store

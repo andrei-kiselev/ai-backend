@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Slice From Contract"
+  short_description: "Implement one approved slice with stack-idiomatic code and a mandatory report"
+  default_prompt: "Use $implement-slice-from-contract to implement exactly one approved slice with contracts, architecture rules, repo conventions or stack-profile guidance, externally injected configuration, focused tests, and a mandatory implementation report with convention references, without replanning or widening scope."

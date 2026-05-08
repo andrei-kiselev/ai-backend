@@ -1,0 +1,14 @@
+gate_profile: interface-contracts
+stage: derive-interface-contracts
+acceptance_criteria:
+  - Every contract maps to use cases, ports, and invariants.
+  - Refusal paths and unhappy paths are explicit.
+  - Machine-readable specs match the markdown contract.
+blocking_rules:
+  - Contract operations not backed by approved use cases are blocking.
+  - Any contract that violates a required invariant is blocking.
+required_invariants:
+  - All referenced domain invariants must be preserved by the contract.
+stage_policy:
+  warn_allows_next_step: false
+  blocked_allows_next_step: false

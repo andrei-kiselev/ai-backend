@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Clean Architecture"
+  short_description: "Architecture boundaries from an approved domain model"
+  default_prompt: "Use $design-clean-architecture to define layers, ports, adapters, modules, and dependency rules from the approved domain model, not to review existing code."

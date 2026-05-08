@@ -1,0 +1,14 @@
+gate_profile: architecture-boundaries
+stage: design-clean-architecture
+acceptance_criteria:
+  - Layers, modules, ports, and adapters are explicit.
+  - Dependency rules are enforceable in review.
+  - Architecture elements map back to use cases and invariants.
+blocking_rules:
+  - Missing dependency direction is blocking.
+  - Framework or transport leakage into core layers is blocking.
+required_invariants:
+  - The architecture preserves all referenced domain invariants.
+stage_policy:
+  warn_allows_next_step: false
+  blocked_allows_next_step: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Implementation Slices"
+  short_description: "Traceable, dependency-aware implementation slices"
+  default_prompt: "Use $plan-implementation-slices to split the approved design into traceable, dependency-aware slices with done criteria and validation scope, without writing code."

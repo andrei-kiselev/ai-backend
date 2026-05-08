@@ -1,0 +1,54 @@
+artifact_metadata:
+  artifact_id: WF-TASK-MANAGER-001
+  artifact_type: workflow-state
+  artifact_status: current
+  approval_status: pending_review
+  approved_by_gate_profile: none
+  gate_report_ref: none
+  upstream_artifact_refs:
+    - 08.task-manager-brief.md
+    - .agents/stage-policies/workflow-stages.yaml
+    - .agents/gate-profiles/problem-framing.yaml
+current_stage: not_started
+decision: PENDING
+workflow_status: not_started
+resolved_stack_context:
+  programming_language: ""
+  technology_choices: []
+  stack_profile_ref: ""
+  configuration_mechanism: ""
+  context_sources: []
+missing_inputs: []
+questions_to_user: []
+approved_artifacts: []
+last_gate_report: none
+current_artifact_ref: none
+git_workflow:
+  branching_mode: dedicated-slice-branch
+  integration_branch: master
+  branch_prefix: codex/
+  merge_required_before_approval: true
+  repository_branches: []
+implementation_progress:
+  slice_plan_ref: none
+  selected_slice_id: none
+  selected_slice_branch: none
+  completed_slice_ids: []
+  remaining_slice_ids: []
+  deferred_slice_ids: []
+  slice_statuses: []
+producer_skill_to_run: none
+gate_profile_to_run: none
+gate_profile_ref: none
+stage_policy_ref: .agents/stage-policies/workflow-stages.yaml
+required_upstream_artifacts: []
+optional_review_skill_to_run: none
+optional_review_reason: ""
+rework_required: false
+rework_brief:
+  stage: ""
+  artifact_ref: ""
+  required_fixes: []
+  upstream_artifacts_required: []
+next_stage: problem-framing
+next_action: Start workflow from 08.task-manager-brief.md.

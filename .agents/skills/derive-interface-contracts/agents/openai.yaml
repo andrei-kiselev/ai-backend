@@ -1,0 +1,4 @@
+interface:
+  display_name: "Derive Interface Contracts"
+  short_description: "Traceable contracts from approved upstream artifacts"
+  default_prompt: "Use $derive-interface-contracts to derive traceable external contracts from approved domain and architecture artifacts, not to redesign the domain or start implementation."

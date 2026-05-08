@@ -1,0 +1,4 @@
+interface:
+  display_name: "Critique Problem Framing"
+  short_description: "Pre-design review of a brief before domain modeling"
+  default_prompt: "Use $critique-problem-framing to audit this brief before domain modeling, surface contradictions and missing constraints, and avoid jumping into architecture or implementation."

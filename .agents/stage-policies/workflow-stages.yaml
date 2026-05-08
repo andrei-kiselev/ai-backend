@@ -1,0 +1,37 @@
+stages:
+  - stage: critique-problem-framing
+    producer_skill: critique-problem-framing
+    expected_artifact_type: problem-framing-review
+    gate_profile: problem-framing
+    next_stage_on_pass: extract-domain-model
+  - stage: extract-domain-model
+    producer_skill: extract-domain-model
+    expected_artifact_type: domain-model
+    gate_profile: domain-model
+    next_stage_on_pass: design-clean-architecture
+  - stage: design-clean-architecture
+    producer_skill: design-clean-architecture
+    expected_artifact_type: architecture
+    gate_profile: architecture-boundaries
+    next_stage_on_pass: derive-interface-contracts
+  - stage: derive-interface-contracts
+    producer_skill: derive-interface-contracts
+    expected_artifact_type: contracts
+    gate_profile: interface-contracts
+    next_stage_on_pass: plan-implementation-slices
+  - stage: plan-implementation-slices
+    producer_skill: plan-implementation-slices
+    expected_artifact_type: slice-plan
+    gate_profile: slice-quality
+    next_stage_on_pass: implement-slice-from-contract
+  - stage: implement-slice-from-contract
+    producer_skill: implement-slice-from-contract
+    expected_artifact_type: implementation-report
+    gate_profile: implementation-conformance
+    progression_mode: iterative-per-slice
+    slice_source_artifact_type: slice-plan
+    branching_mode: dedicated-slice-branch
+    merge_required_before_item_approval: true
+    completion_rule: all_approved_slices_have_passing_gate_reports
+    next_stage_on_item_pass: implement-slice-from-contract
+    next_stage_on_pass: complete

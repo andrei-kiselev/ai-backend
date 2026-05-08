@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Architecture Boundaries"
+  short_description: "Review existing code against an architecture baseline"
+  default_prompt: "Use $review-architecture-boundaries to review existing code or diffs against a known architecture baseline for boundary violations, not to invent the architecture."

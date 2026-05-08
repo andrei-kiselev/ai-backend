@@ -1,0 +1,44 @@
+stack_profile: go-rest-postgres
+display_name: Go REST + PostgreSQL backend
+language: Go
+runtime: native-go
+transport: REST API
+persistence: PostgreSQL via pgx
+repo_signals:
+  - go.mod
+  - cmd/task-manager/main.go
+  - internal/
+  - migrations/
+convention_priority:
+  - existing repo pattern
+  - repo-backed stack profile
+  - justified stack fallback
+code_organization:
+  - Entrypoints live under `cmd/<app>`.
+  - Application code lives under `internal/`.
+  - Ports are defined under `internal/ports`.
+  - Platform or bootstrap concerns live under `internal/platform`.
+  - Adapters stay outside the domain core and are wired from the entrypoint.
+transport_conventions:
+  - HTTP server bootstrap happens in the entrypoint, not in domain packages.
+  - Request handling belongs in adapter packages such as `internal/adapters/httpapi`.
+persistence_conventions:
+  - PostgreSQL access goes through adapter or repository code, not domain entities.
+  - SQL schema changes use versioned migrations under `migrations/`.
+testing_conventions:
+  - Prefer package-local tests near touched code.
+  - Prefer table-driven tests for domain and application logic when branching behavior exists.
+configuration:
+  expected_externalization_mechanism:
+    - environment variables
+  checked_in_handoff_surface:
+    - `.env.example` or documented equivalent
+  runtime_injection_points:
+    - `cmd/<app>/main.go`
+  prohibited:
+    - hard-coded credentials
+    - hard-coded DSNs
+    - deployment-specific endpoints in source
+evidence_expectations:
+  - Cite repo files or this stack profile when claiming convention compliance.
+  - Record explicit justification for any deviation or stack fallback.

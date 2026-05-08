@@ -1,0 +1,14 @@
+gate_profile: problem-framing
+stage: critique-problem-framing
+acceptance_criteria:
+  - The artifact separates stated facts from assumptions.
+  - Contradictions, ambiguities, and missing required inputs are explicit.
+  - The corrected framing does not redesign the system.
+blocking_rules:
+  - Missing required inputs that prevent reliable domain modeling are blocking.
+  - Contradictions that would materially change scope or success conditions are blocking.
+required_invariants:
+  - The framing must preserve the user’s stated goal and scope intent.
+stage_policy:
+  warn_allows_next_step: false
+  blocked_allows_next_step: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate Workflow"
+  short_description: "Manage stage, gate, and rework flow from a brief"
+  default_prompt: "Use $orchestrate-workflow-from-brief to manage the reusable workflow from this brief, determine the current stage, missing inputs, next producer skill, gate profile, and any required rework."

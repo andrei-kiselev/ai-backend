@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "skill": "critique-problem-framing",
+      "mode": "should_trigger",
+      "query": "Audit this feature brief for contradictions, missing constraints, and open questions before we model the domain.",
+      "expected_reason": "Pre-design critique before domain work."
+    },
+    {
+      "skill": "critique-problem-framing",
+      "mode": "should_not_trigger",
+      "query": "Given this approved domain model, define modules and ports for the service.",
+      "expected_reason": "This is architecture design, not framing critique."
+    },
+    {
+      "skill": "extract-domain-model",
+      "mode": "should_trigger",
+      "query": "Use the approved framing artifact to extract actors, use cases, constraints, and invariants.",
+      "expected_reason": "Domain modeling from approved framing."
+    },
+    {
+      "skill": "extract-domain-model",
+      "mode": "should_not_trigger",
+      "query": "Design the REST API for these use cases.",
+      "expected_reason": "This is contract design, not domain extraction."
+    },
+    {
+      "skill": "design-clean-architecture",
+      "mode": "should_trigger",
+      "query": "From this approved domain model, define layers, modules, ports, adapters, and forbidden dependencies.",
+      "expected_reason": "Architecture design from approved domain model."
+    },
+    {
+      "skill": "design-clean-architecture",
+      "mode": "should_not_trigger",
+      "query": "Review this diff for framework leakage into the domain layer.",
+      "expected_reason": "This is boundary review, not architecture design."
+    },
+    {
+      "skill": "derive-interface-contracts",
+      "mode": "should_trigger",
+      "query": "Derive external contracts from the approved domain and architecture artifacts and preserve the invariants.",
+      "expected_reason": "Contract derivation from approved upstream artifacts."
+    },
+    {
+      "skill": "derive-interface-contracts",
+      "mode": "should_not_trigger",
+      "query": "Split this design into reviewable coding slices.",
+      "expected_reason": "This is implementation planning, not contract design."
+    },
+    {
+      "skill": "plan-implementation-slices",
+      "mode": "should_trigger",
+      "query": "Turn the approved contracts and architecture into small implementation slices with done criteria and test scope.",
+      "expected_reason": "Slice planning from approved artifacts."
+    },
+    {
+      "skill": "plan-implementation-slices",
+      "mode": "should_not_trigger",
+      "query": "Implement the first approved slice in the codebase.",
+      "expected_reason": "This is implementation, not planning."
+    },
+    {
+      "skill": "implement-slice-from-contract",
+      "mode": "should_trigger",
+      "query": "Implement approved SLICE-03 using the contracts and architecture rules, then report tests and deviations.",
+      "expected_reason": "Single-slice implementation."
+    },
+    {
+      "skill": "implement-slice-from-contract",
+      "mode": "should_not_trigger",
+      "query": "We have no slice plan yet; propose the implementation order.",
+      "expected_reason": "This is slice planning, not implementation."
+    },
+    {
+      "skill": "review-cross-artifact-consistency",
+      "mode": "should_trigger",
+      "query": "Review the domain, architecture, contracts, and slice plan for contradictions and traceability gaps.",
+      "expected_reason": "Cross-artifact consistency review."
+    },
+    {
+      "skill": "review-cross-artifact-consistency",
+      "mode": "should_not_trigger",
+      "query": "Create the domain model from this product brief.",
+      "expected_reason": "This is artifact production, not review."
+    },
+    {
+      "skill": "review-architecture-boundaries",
+      "mode": "should_trigger",
+      "query": "Review this diff against the architecture baseline for boundary violations and DTO leakage.",
+      "expected_reason": "Boundary review against an existing baseline."
+    },
+    {
+      "skill": "review-architecture-boundaries",
+      "mode": "should_not_trigger",
+      "query": "Define the clean architecture layers for this new feature.",
+      "expected_reason": "This is architecture design, not review."
+    },
+    {
+      "skill": "run-quality-gate",
+      "mode": "should_trigger",
+      "query": "Run the interface-contracts quality gate on this contracts artifact using these blocking rules and invariants.",
+      "expected_reason": "Explicit gate execution with rules and invariants."
+    },
+    {
+      "skill": "run-quality-gate",
+      "mode": "should_not_trigger",
+      "query": "Review these artifacts and tell me if they seem fine.",
+      "expected_reason": "This lacks explicit gate inputs and is closer to review than gate execution."
+    },
+    {
+      "skill": "orchestrate-workflow-from-brief",
+      "mode": "should_trigger",
+      "query": "Take this brief and manage the workflow end to end, including missing inputs, gate steps, and rework.",
+      "expected_reason": "Workflow orchestration request."
+    },
+    {
+      "skill": "orchestrate-workflow-from-brief",
+      "mode": "should_not_trigger",
+      "query": "Run the domain-model gate on this artifact with these acceptance criteria.",
+      "expected_reason": "This is direct gate execution, not workflow orchestration."
+    }
+  ]
+}

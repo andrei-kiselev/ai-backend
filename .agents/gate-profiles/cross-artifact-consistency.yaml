@@ -1,0 +1,14 @@
+gate_profile: cross-artifact-consistency
+stage: review-cross-artifact-consistency
+acceptance_criteria:
+  - Domain, architecture, contracts, and slices use compatible terminology.
+  - Every downstream artifact has traceable upstream links.
+  - No supported behavior appears in only one artifact.
+blocking_rules:
+  - Contradictions that can lead to wrong implementation are blocking.
+  - Missing critical upstream artifacts are blocking.
+required_invariants:
+  - Shared invariants must be represented consistently across artifacts.
+stage_policy:
+  warn_allows_next_step: true
+  blocked_allows_next_step: false

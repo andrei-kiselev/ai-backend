@@ -1,0 +1,12 @@
+{
+  "name": "backend",
+  "groups": [
+    "ai-workshop-2"
+  ],
+  "share": [
+    "go.mod",
+    "README.md",
+    "./workflow/task-manager/openapi.yaml",
+    "./workflow/task-manager/contracts.md"
+  ]
+}
